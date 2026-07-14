@@ -1,0 +1,192 @@
+@prefix : <http://www.unq.org/ontologies/ciencia-participativa#> .
+@prefix cp: <http://www.unq.org/ontologies/ciencia-participativa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.unq.org/ontologies/ciencia-participativa#> .
+
+<http://www.unq.org/ontologies/ciencia-participativa> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.unq.org/ontologies/ciencia-participativa/enviaRelevamiento
+cp:enviaRelevamiento rdf:type owl:ObjectProperty ;
+                     owl:inverseOf cp:enviadaPor ;
+                     rdfs:domain cp:Participante ;
+                     rdfs:range cp:Relevamiento .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/enviadaPor
+cp:enviadaPor rdf:type owl:ObjectProperty ;
+              rdfs:domain cp:Relevamiento ;
+              rdfs:range cp:Participante .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/esProtocoloDeProyecto
+cp:esProtocoloDeProyecto rdf:type owl:ObjectProperty ;
+                         owl:inverseOf cp:tieneProtocolo ;
+                         rdfs:domain cp:Protocolo ;
+                         rdfs:range cp:Proyecto .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/participaEnProyecto
+cp:participaEnProyecto rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain cp:Participante ;
+                       rdfs:range cp:Proyecto ;
+                       owl:propertyChainAxiom ( cp:enviaRelevamiento
+                                                cp:relevamientoDe
+                                                cp:esProtocoloDeProyecto
+                                              ) .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/perteneceA
+cp:perteneceA rdf:type owl:ObjectProperty ;
+              rdfs:domain cp:Proyecto ;
+              rdfs:range cp:AreaConocimiento .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/relevamientoDe
+cp:relevamientoDe rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain cp:Relevamiento ;
+                  rdfs:range cp:Protocolo .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/respondidaPor
+cp:respondidaPor rdf:type owl:ObjectProperty ;
+                 rdfs:domain cp:Respuesta ;
+                 rdfs:range cp:Participante ;
+                 owl:propertyChainAxiom ( [ owl:inverseOf cp:tieneRespuesta
+                                          ]
+                                          cp:enviadaPor
+                                        ) .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/respuestaDe
+cp:respuestaDe rdf:type owl:ObjectProperty ;
+               rdfs:domain cp:Respuesta ;
+               rdfs:range cp:Paso ,
+                          cp:PasoMultimidia .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/seInteresaPor
+cp:seInteresaPor rdf:type owl:ObjectProperty ;
+                 rdfs:domain cp:Participante ;
+                 rdfs:range cp:AreaConocimiento ;
+                 owl:propertyChainAxiom ( cp:participaEnProyecto
+                                          cp:perteneceA
+                                        ) .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/siguientePaso
+cp:siguientePaso rdf:type owl:ObjectProperty ;
+                 rdfs:domain cp:OpcionRespuestaPaso ,
+                             cp:Paso ,
+                             cp:PasoMultimidia ;
+                 rdfs:range cp:Paso ,
+                            cp:PasoMultimidia .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/siguienteRespuesta
+cp:siguienteRespuesta rdf:type owl:ObjectProperty ;
+                      rdfs:domain cp:Respuesta ;
+                      rdfs:range cp:Respuesta .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/tieneOpcion
+cp:tieneOpcion rdf:type owl:ObjectProperty ;
+               rdfs:domain cp:Paso ;
+               rdfs:range cp:OpcionRespuestaPaso .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/tienePaso
+cp:tienePaso rdf:type owl:ObjectProperty ;
+             rdfs:domain cp:Protocolo ;
+             rdfs:range cp:Paso ,
+                        cp:PasoMultimidia .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/tieneProtocolo
+cp:tieneProtocolo rdf:type owl:ObjectProperty ;
+                  rdfs:domain cp:Proyecto ;
+                  rdfs:range cp:Protocolo .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/tieneRespuesta
+cp:tieneRespuesta rdf:type owl:ObjectProperty ;
+                  rdfs:domain cp:Relevamiento ;
+                  rdfs:range cp:Respuesta .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.unq.org/ontologies/ciencia-participativa/enunciadoPaso
+cp:enunciadoPaso rdf:type owl:DatatypeProperty ;
+                 rdfs:domain cp:Paso ,
+                             cp:PasoMultimidia .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/estadoProtocolo
+cp:estadoProtocolo rdf:type owl:DatatypeProperty ;
+                   rdfs:domain cp:Protocolo .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/idParticipante
+cp:idParticipante rdf:type owl:DatatypeProperty ;
+                  rdfs:domain cp:Participante .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/idProyecto
+cp:idProyecto rdf:type owl:DatatypeProperty ;
+              rdfs:domain cp:Proyecto .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.unq.org/ontologies/ciencia-participativa/AreaConocimiento
+cp:AreaConocimiento rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/OpcionRespuestaPaso
+cp:OpcionRespuestaPaso rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Participante
+cp:Participante rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Paso
+cp:Paso rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/PasoMultimidia
+cp:PasoMultimidia rdf:type owl:Class ;
+                  rdfs:subClassOf cp:Paso .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Protocolo
+cp:Protocolo rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Proyecto
+cp:Proyecto rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Relevamiento
+cp:Relevamiento rdf:type owl:Class .
+
+
+###  http://www.unq.org/ontologies/ciencia-participativa/Respuesta
+cp:Respuesta rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

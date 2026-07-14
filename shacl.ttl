@@ -1,0 +1,99 @@
+@prefix ludificacion: <http://www.unq.org/ontologies/ludificacion/> .
+@prefix datos: <http://www.unq.org/data/ciencia-participativa/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# BRONCE
+# No posee Bronce y posee nível >= 2
+#################################################################
+
+datos:MedallaBronceShape
+    a sh:NodeShape ;
+    sh:targetClass ludificacion:Jugador ;
+
+    sh:or (
+        [
+            sh:not [
+                sh:property [
+                    sh:path ludificacion:haObtenidoInsignia ;
+                    sh:hasValue ludificacion:insigniaBronce
+                ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ludificacion:nivelJugador ;
+                sh:minCount 1 ;
+                sh:datatype xsd:integer ;
+                sh:minInclusive 2
+            ]
+        ]
+    ) ;
+
+    sh:message
+        "Un jugador necesita nivel 2 o superior para obtener la insignia de Bronce." .
+
+
+#################################################################
+# PLATA
+# No posee Plata y posee nível >= 5
+#################################################################
+
+datos:MedallaPlataShape
+    a sh:NodeShape ;
+    sh:targetClass ludificacion:Jugador ;
+
+    sh:or (
+        [
+            sh:not [
+                sh:property [
+                    sh:path ludificacion:haObtenidoInsignia ;
+                    sh:hasValue ludificacion:insigniaPlata
+                ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ludificacion:nivelJugador ;
+                sh:minCount 1 ;
+                sh:datatype xsd:integer ;
+                sh:minInclusive 5
+            ]
+        ]
+    ) ;
+
+    sh:message
+        "Un jugador necesita nivel 5 o superior para obtener la insignia de Plata." .
+
+
+#################################################################
+# ORO
+# No posee Oro, posee nível >= 10
+#################################################################
+
+datos:MedallaOroShape
+    a sh:NodeShape ;
+    sh:targetClass ludificacion:Jugador ;
+
+    sh:or (
+        [
+            sh:not [
+                sh:property [
+                    sh:path ludificacion:haObtenidoInsignia ;
+                    sh:hasValue ludificacion:insigniaOro
+                ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ludificacion:nivelJugador ;
+                sh:minCount 1 ;
+                sh:datatype xsd:integer ;
+                sh:minInclusive 10
+            ]
+        ]
+    ) ;
+
+    sh:message
+        "Un jugador necesita nivel 10 o superior para obtener la insignia de Oro." .

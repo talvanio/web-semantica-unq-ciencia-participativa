@@ -1,0 +1,135 @@
+#################################################################
+# PREFIJOS
+#################################################################
+@prefix cp: <http://www.unq.org/ontologies/ciencia-participativa/> .
+@prefix ludificacion: <http://www.unq.org/ontologies/ludificacion/> .
+@prefix datos: <http://www.unq.org/data/ciencia-participativa/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+# 1. ÁREAS DEL CONOCIMIENTO Y PROYECTOS
+#################################################################
+
+datos:AreaBiologia rdf:type cp:AreaConocimiento .
+datos:AreaAstronomia rdf:type cp:AreaConocimiento .
+
+datos:ProyectoCieloAbierto rdf:type cp:Proyecto ;
+    cp:idProyecto "PROYECTO-ASTRONOMIA-2024" ;
+    cp:perteneceA datos:AreaAstronomia ;
+    cp:tieneProtocolo datos:ProtocoloAstronomia .
+
+#################################################################
+# 2. PROTOCOLO CON BIFURCACIÓN
+#################################################################
+
+datos:ProtocoloAstronomia rdf:type cp:Protocolo ;
+    cp:estadoProtocolo "Activo" ;
+    cp:tienePaso datos:PasoRegistroTemporal , 
+                                    datos:PasoSeleccionDeObjeto , 
+                                    datos:PasoDetalleEstelar , 
+                                    datos:PasoDetallePlanetario .
+
+# Paso 1: General
+datos:PasoRegistroTemporal rdf:type cp:Paso ;
+    cp:enunciadoPaso "Registre el momento de la observación" ;
+    cp:siguientePaso datos:PasoSeleccionDeObjeto .
+
+# Paso 2: Cuestionario con Bifurcación [1, 2]
+datos:PasoSeleccionDeObjeto rdf:type cp:Paso ;
+    cp:enunciadoPaso "Qué tipo de objeto está observando?" ;
+    cp:tieneOpcion datos:OpcionEstrella , datos:OpcionPlaneta .
+
+# Definición de las opciones con saltos a pasos distintos [1]
+datos:OpcionEstrella rdf:type cp:OpcionRespuestaPaso ;
+    cp:siguientePaso datos:PasoDetalleEstelar .
+
+datos:OpcionPlaneta rdf:type cp:OpcionRespuestaPaso ;
+    cp:siguientePaso datos:PasoDetallePlanetario .
+
+# Paso 3 (Rama A): Solo para estrellas
+datos:PasoDetalleEstelar rdf:type cp:PasoMultimidia ;
+    cp:enunciadoPaso "Capture una foto del espectro estelar" .
+
+# Paso 3 (Rama B): Solo para planetas
+datos:PasoDetallePlanetario rdf:type cp:Paso ;
+    cp:enunciadoPaso "Indique el color predominante del planeta" .
+
+#################################################################
+# 3. USUARIOS (JUGADORES)
+#################################################################
+
+# Juan Pérez: Nivel Oro [3, 4]
+datos:JuanPerez rdf:type cp:Participante , ludificacion:Jugador ;
+    cp:idParticipante "JUAN-PEREZ-101" ;
+    ludificacion:nivelJugador 20 ;
+    ludificacion:haObtenidoInsignia ludificacion:insigniaBronce , 
+                                    ludificacion:insigniaPlata , 
+                                    ludificacion:insigniaOro .
+
+# María García: Nivel Plata
+datos:MariaGarcia rdf:type cp:Participante , ludificacion:Jugador ;
+    cp:idParticipante "MARIA-GARCIA-202" ;
+    ludificacion:nivelJugador 8 ;
+    ludificacion:haObtenidoInsignia ludificacion:insigniaBronce , 
+                                     ludificacion:insigniaPlata .
+
+# Carlos Rodríguez: Nivel Bronce
+datos:CarlosRodriguez rdf:type cp:Participante , ludificacion:Jugador ;
+    cp:idParticipante "CARLOS-RODRIGUEZ-303" ;
+    ludificacion:nivelJugador 4 ;
+    ludificacion:haObtenidoInsignia ludificacion:insigniaBronce .
+
+# Ana Martínez: Sin medallas
+datos:AnaMartinez rdf:type cp:Participante , ludificacion:Jugador ;
+    cp:idParticipante "ANA-MARTINEZ-404" ;
+    ludificacion:nivelJugador 1 .
+
+#################################################################
+# 4. RELEVAMIENTOS (MUESTRAS)
+#################################################################
+
+# Juan Pérez elige el camino de "Estrella"
+datos:MuestraJuanEstrella rdf:type cp:Relevamiento ;
+    cp:enviadaPor datos:JuanPerez ;
+    cp:relevamientoDe datos:ProtocoloAstronomia ;
+    cp:tieneRespuesta datos:RespuestaJuanTemporal , 
+                                         datos:RespuestaJuanOpcionEstrella , 
+                                         datos:RespuestaJuanFotoEstelar .
+
+datos:RespuestaJuanTemporal rdf:type cp:Respuesta ;
+    cp:respuestaDe datos:PasoRegistroTemporal .
+
+datos:RespuestaJuanOpcionEstrella rdf:type cp:Respuesta ;
+    cp:respuestaDe datos:PasoSeleccionDeObjeto .
+
+datos:RespuestaJuanFotoEstelar rdf:type cp:Respuesta ;
+    cp:respuestaDe datos:PasoDetalleEstelar .
+
+#################################################################
+# 4. RELEVAMIENTOS ADICIONALES
+#################################################################
+
+# JUAN PÉREZ (ORO) - 2 Relevamientos
+datos:MuestraJuanEstrella rdf:type cp:Relevamiento ;
+    cp:enviadaPor datos:JuanPerez ;
+    cp:relevamientoDe datos:ProtocoloAstronomia .
+
+# Relevamiento 2
+datos:MuestraJuanEstrella2 rdf:type cp:Relevamiento ;
+    cp:enviadaPor datos:JuanPerez ;
+    cp:relevamientoDe datos:ProtocoloAstronomia .
+
+# MARÍA GARCÍA (PLATA) - 1 Relevamiento
+datos:MuestraMariaPlaneta rdf:type cp:Relevamiento ;
+    cp:enviadaPor datos:MariaGarcia ;
+    cp:relevamientoDe datos:ProtocoloAstronomia .
+
+# CARLOS RODRÍGUEZ (BRONCE) - 1 Relevamiento
+datos:MuestraCarlosEstrella rdf:type cp:Relevamiento ;
+    cp:enviadaPor datos:CarlosRodriguez ;
+    cp:relevamientoDe datos:ProtocoloAstronomia .
+
+# ANA MARTÍNEZ (SIN MEDALLAS) - 0 Relevamientos
